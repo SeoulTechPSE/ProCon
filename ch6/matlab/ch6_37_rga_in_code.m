@@ -1,5 +1,5 @@
 %% Ch.6 — RGA in code
-% Process Dynamics and Control, SeoulTech — slide 35
+% Process Dynamics and Control, SeoulTech — slide 38
 % https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/7/8
 % Requires: Control System Toolbox
 

@@ -23,7 +23,7 @@ s, Kc = sp.symbols('s K_c', positive=True)""")
 md("## Block simulator with exact dead time (`blocks.py`)")
 code(blocks_src)
 
-md("## 6.1 Cascade control — Example 6.1\n### (a), (b) Effect of the slave gain $K_{c2}$")
+md("## 6.1 Cascade control — Example 6.1\n### (a)–(c) Effect of the slave gain $K_{c2}$")
 code(r"""Kv, tv, KL = 0.5, 1.0, 0.75
 for Kc2 in (2, 5, 18, 50):
     print(f'Kc2={Kc2:3d}: tau_v*={tv/(1+Kc2*Kv):.3f}  Kv*={Kc2*Kv/(1+Kc2*Kv):.3f}  KL*={KL/(1+Kc2*Kv):.3f}')
@@ -48,7 +48,7 @@ md("### (e) Without the cascade, $\\tau_I = 0.5$")
 code(r"""p = sp.expand(sp.Rational(1, 2)*s*(s + 1)*(2*s + 1) + sp.Rational(4, 10)*Kc*(sp.Rational(1, 2)*s + 1))
 a3, a2, a1, a0 = sp.Poly(p, s).all_coeffs()
 display(Math(sp.latex(p) + r' = 0')); sp.solve(a2*a1 - a3*a0 > 0, Kc)""")
-md("### Load and set-point responses (replaces the Simulink runs)")
+md("### What the simulation shows: load and set-point responses")
 code(r"""Kc_, tI = 3, 0.5
 Gc = ct.tf([Kc_*tI, Kc_], [tI, 0]); t = np.linspace(0, 30, 3001)
 pairs = {'load step':      (ct.minreal(GL*Gp/(1 + Gc*Gv*Gp), verbose=False), ct.minreal(GL_s*Gp/(1 + Gc*Gv_s*Gp), verbose=False)),

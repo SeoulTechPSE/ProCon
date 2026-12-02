@@ -1,5 +1,5 @@
 %% Ch.6 — MPC in code
-% Process Dynamics and Control, SeoulTech — slide 47
+% Process Dynamics and Control, SeoulTech — slide 50
 % https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/9/5
 % Requires: Control System Toolbox
 

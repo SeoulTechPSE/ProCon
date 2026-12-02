@@ -301,11 +301,14 @@ subtitle: "Every slide of every chapter — use the search box (top right) to fi
 - [Master and slave loops](ch6/ch6_multiloop.html#/2/2)
 - [Block diagram](ch6/ch6_multiloop.html#/2/3)
 - [Reduced block diagram](ch6/ch6_multiloop.html#/2/4)
-- [Example 6.1 Choosing the slave gain $K_{c2}$](ch6/ch6_multiloop.html#/2/5)
-- [Example 6.1 (d): choosing the master $\tau_I$](ch6/ch6_multiloop.html#/2/6)
-- [Example 6.1 (e): without the cascade](ch6/ch6_multiloop.html#/2/7)
-- [Example 6.1: responses (replaces the Simulink runs)](ch6/ch6_multiloop.html#/2/8)
-- [Example 6.1 in code](ch6/ch6_multiloop.html#/2/9)
+- [What the slave loop buys](ch6/ch6_multiloop.html#/2/5)
+- [Example 6.1 Problem](ch6/ch6_multiloop.html#/2/6)
+- [Example 6.1 Solution (a)–(c)](ch6/ch6_multiloop.html#/2/7)
+- [Example 6.1 Solution (d): master $\tau_I$](ch6/ch6_multiloop.html#/2/8)
+- [Example 6.1 Solution (e): without the cascade](ch6/ch6_multiloop.html#/2/9)
+- [Example 6.1 What the simulation shows](ch6/ch6_multiloop.html#/2/10)
+- [Example 6.1 in code](ch6/ch6_multiloop.html#/2/11)
+- [Cascade control: key points](ch6/ch6_multiloop.html#/2/12)
 
 **[6.2 Feedforward Control](ch6/ch6_multiloop.html#/3)**
 

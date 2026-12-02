@@ -466,12 +466,12 @@ bodemag(feedback(1, L), feedback(L, 1)), legend('S', 'T')
 
 ### Example 6.1 in code
 
-[slide 12](ch6/ch6_multiloop.html#/2/9) · [⬇ ch6_11_example_6_1_in_code.m](ch6/matlab/ch6_11_example_6_1_in_code.m){download=""}
+[slide 14](ch6/ch6_multiloop.html#/2/11) · [⬇ ch6_13_example_6_1_in_code.m](ch6/matlab/ch6_13_example_6_1_in_code.m){download=""}
 
-```{.matlab filename="ch6_11_example_6_1_in_code.m"}
+```{.matlab filename="ch6_13_example_6_1_in_code.m"}
 %% Ch.6 — Example 6.1 in code
-% Process Dynamics and Control, SeoulTech — slide 12
-% https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/2/9
+% Process Dynamics and Control, SeoulTech — slide 14
+% https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/2/11
 % Requires: Control System Toolbox
 
 clear; close all; clc
@@ -489,11 +489,11 @@ step(load_single, load_cascade, 30), legend('single loop','cascade')
 
 ### Smith predictor in code
 
-[slide 26](ch6/ch6_multiloop.html#/6/4) · [⬇ ch6_25_smith_predictor_in_code.m](ch6/matlab/ch6_25_smith_predictor_in_code.m){download=""}
+[slide 29](ch6/ch6_multiloop.html#/6/4) · [⬇ ch6_28_smith_predictor_in_code.m](ch6/matlab/ch6_28_smith_predictor_in_code.m){download=""}
 
-```{.matlab filename="ch6_25_smith_predictor_in_code.m"}
+```{.matlab filename="ch6_28_smith_predictor_in_code.m"}
 %% Ch.6 — Smith predictor in code
-% Process Dynamics and Control, SeoulTech — slide 26
+% Process Dynamics and Control, SeoulTech — slide 29
 % https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/6/4
 % Requires: Control System Toolbox
 
@@ -512,11 +512,11 @@ step(T_smith, 40)
 
 ### RGA in code
 
-[slide 35](ch6/ch6_multiloop.html#/7/8) · [⬇ ch6_34_rga_in_code.m](ch6/matlab/ch6_34_rga_in_code.m){download=""}
+[slide 38](ch6/ch6_multiloop.html#/7/8) · [⬇ ch6_37_rga_in_code.m](ch6/matlab/ch6_37_rga_in_code.m){download=""}
 
-```{.matlab filename="ch6_34_rga_in_code.m"}
+```{.matlab filename="ch6_37_rga_in_code.m"}
 %% Ch.6 — RGA in code
-% Process Dynamics and Control, SeoulTech — slide 35
+% Process Dynamics and Control, SeoulTech — slide 38
 % https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/7/8
 % Requires: Control System Toolbox
 
@@ -535,11 +535,11 @@ rga(K66)                                     % [1.91 -0.91; -0.91 1.91]
 
 ### Decoupling in code
 
-[slide 41](ch6/ch6_multiloop.html#/8/5) · [⬇ ch6_40_decoupling_in_code.m](ch6/matlab/ch6_40_decoupling_in_code.m){download=""}
+[slide 44](ch6/ch6_multiloop.html#/8/5) · [⬇ ch6_43_decoupling_in_code.m](ch6/matlab/ch6_43_decoupling_in_code.m){download=""}
 
-```{.matlab filename="ch6_40_decoupling_in_code.m"}
+```{.matlab filename="ch6_43_decoupling_in_code.m"}
 %% Ch.6 — Decoupling in code
-% Process Dynamics and Control, SeoulTech — slide 41
+% Process Dynamics and Control, SeoulTech — slide 44
 % https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/8/5
 % Requires: Control System Toolbox
 
@@ -561,11 +561,11 @@ end
 
 ### MPC in code
 
-[slide 47](ch6/ch6_multiloop.html#/9/5) · [⬇ ch6_46_mpc_in_code.m](ch6/matlab/ch6_46_mpc_in_code.m){download=""}
+[slide 50](ch6/ch6_multiloop.html#/9/5) · [⬇ ch6_49_mpc_in_code.m](ch6/matlab/ch6_49_mpc_in_code.m){download=""}
 
-```{.matlab filename="ch6_46_mpc_in_code.m"}
+```{.matlab filename="ch6_49_mpc_in_code.m"}
 %% Ch.6 — MPC in code
-% Process Dynamics and Control, SeoulTech — slide 47
+% Process Dynamics and Control, SeoulTech — slide 50
 % https://seoultechpse.github.io/ProCon/ch6/ch6_multiloop.html#/9/5
 % Requires: Control System Toolbox
 

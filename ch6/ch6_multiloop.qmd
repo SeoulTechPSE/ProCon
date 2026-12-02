@@ -96,25 +96,48 @@ $$
 The slave loop turns the valve $G_v$ into a faster, more accurate actuator $G_v^*$, and it shrinks the load path to $G_L^*$.
 :::
 
-## [Example 6.1]{.ex} &nbsp; Choosing the slave gain $K_{c2}$
+## What the slave loop buys
 
-PI master, P slave: $\;G_p=\dfrac{0.8}{2s+1},\quad G_v=\dfrac{0.5}{s+1},\quad G_L=\dfrac{0.75}{s+1}$
+P slave $K_{c2}$ around a first-order valve; the supply upset $L$ enters at the valve:
+
+$$
+G_v=\frac{K_v}{\tau_vs+1},\quad G_L=\frac{K_L}{\tau_vs+1}
+\quad\Longrightarrow\quad
+G_v^*=\frac{K_v^*}{\tau_v^*s+1},\quad G_L^*=\frac{K_L^*}{\tau_v^*s+1}
+$$
+
+| | without slave | with slave | as $K_{c2}\to\infty$ |
+|:--|:-:|:-:|:--|
+| time constant | $\tau_v$ | $\tau_v^*=\dfrac{\tau_v}{1+K_{c2}K_v}$ | $\to0$: **faster** actuator |
+| gain $p\to a$ | $K_v$ | $K_v^*=\dfrac{K_{c2}K_v}{1+K_{c2}K_v}$ | $\to1$: delivers the flow **asked for** |
+| gain $L\to a$ | $K_L$ | $K_L^*=\dfrac{K_L}{1+K_{c2}K_v}$ | $\to0$: supply upset **rejected** |
+
+::: {.boxr .small}
+All three improvements grow with $K_{c2}$. The slave offset $1-K_v^*$ does not matter: the master's integral action removes the offset in $C$.
+:::
+
+## [Example 6.1]{.ex} &nbsp; Problem
+
+Fired heater with a **PI master** and a **P slave** (block diagram on the previous slides):
+
+$$
+G_p=\frac{0.8}{2s+1},\qquad G_v=\frac{0.5}{s+1},\qquad G_L=\frac{0.75}{s+1}
+$$
+
+::: {.box}
+a. How does the slave gain $K_{c2}$ improve the actuator and reject disturbances in the fuel-gas flow?
+b. Choose $K_{c2}$ so that the slave time constant is **one tenth** of $\tau_v$. What is the slave-loop offset?
+c. Why is P-only control good enough in the slave loop?
+d. Choose the master integral time from $\tau_I\in\{0.05,\ 0.5,\ 5\}$: never unstable, and as fast as possible.
+e. Without the cascade, with the same $\tau_I$: for which $K_c$ is the loop stable? Compare with (d).
+:::
+
+## Example 6.1 &nbsp; Solution (a)–(c)
 
 ::: {.columns}
-::: {.column width="55%"}
-$$
-G_v^*=\frac{K_{c2}K_v}{\tau_vs+1+K_{c2}K_v}=\frac{K_v^*}{\tau_v^*s+1}
-$$
-$$
-\tau_v^*=\frac{\tau_v}{1+K_{c2}K_v},\qquad K_v^*=\frac{K_{c2}K_v}{1+K_{c2}K_v}
-$$
-$$
-K_L^*=\frac{K_L}{1+K_{c2}K_v}
-$$
+::: {.column width="48%"}
+**(a)** With $K_v=0.5$, $\tau_v=1$, $K_L=0.75$:
 
-As $K_{c2}$ grows: $K_v^*\to1$ (the valve does what it is told), $K_L^*\to0$ (load rejected), $\tau_v^*\to0$ (faster).
-:::
-::: {.column width="45%"}
 | $K_{c2}$ | $\tau_v^*$ | $K_v^*$ | $K_L^*$ |
 |--:|--:|--:|--:|
 | 0 | 1 | — | 0.75 |
@@ -123,38 +146,45 @@ As $K_{c2}$ grows: $K_v^*\to1$ (the valve does what it is told), $K_L^*\to0$ (lo
 | **18** | **0.10** | **0.90** | **0.075** |
 | 50 | 0.04 | 0.96 | 0.029 |
 
-::: {.box .small}
-**(b)** For $\tau_v^*=0.1\tau_v$: $\;1+0.5K_{c2}=10\Rightarrow K_{c2}=18$, giving $K_v^*=0.9$ (10 % offset in the slave loop).
-:::
-:::
-:::
-
 ::: {.small}
-**(c)** Why P-only in the slave? The master PI removes the steady-state error in $C$; the slave offset is harmless.
+A larger $K_{c2}$ gives a faster valve, a gain closer to 1, and a smaller load gain.
+:::
+:::
+::: {.column width="52%"}
+**(b)** $\;\tau_v^*=\dfrac{1}{1+0.5K_{c2}}=0.1\;\Rightarrow\;$ [$K_{c2}=18$]{.key}
+
+$K_v^*=\dfrac{9}{10}=0.9\;\Rightarrow\;$ [10 % offset]{.key} in the slave loop
+
+$$
+G_v^*=\frac{9}{s+10},\qquad G_L^*=\frac{0.75}{s+10}
+$$
+
+**(c)** The master PI already guarantees zero steady-state error in $C$, so the slave offset is harmless. A P slave is simpler and does not slow the inner loop.
+:::
 :::
 
-## Example 6.1 (d): choosing the master $\tau_I$
+## Example 6.1 &nbsp; Solution (d): master $\tau_I$
 
 ![](figures/f01_ex61_rlocus.png){width="100%"}
 
 ::: {.columns .small}
 ::: {.column width="58%"}
-Poles $0,\,-0.5,\,-10$; PI zero at $-1/\tau_I$; $\ n-m=2$, $\ \gamma=\dfrac{-10.5+1/\tau_I}{2}$
+Open-loop poles $0,\,-0.5,\,-10$; PI zero at $-1/\tau_I$; $n-m=2$, so the asymptotes are vertical at $\gamma=\dfrac{-10.5+1/\tau_I}{2}$.
 
 - $\tau_I=0.05$: $\gamma=+4.75$ → unstable for $K_c>1.54$
-- $\tau_I=0.5$: $\gamma=-4.25$, stable for all $K_c$, dominant poles far left
-- $\tau_I=5$: stable, but a closed-loop pole is trapped near the zero at $-0.2$ → slow
+- $\tau_I=0.5$: $\gamma=-4.25$ → stable for all $K_c$, dominant poles far left
+- $\tau_I=5$: stable, but one pole is trapped near the zero at $-0.2$ → slow
 :::
 ::: {.column width="42%"}
 ::: {.boxr}
-Choose [$\tau_I=0.5$]{.key}: never unstable, and the fastest response.
+**Answer:** [$\tau_I=0.5$]{.key}. It is never unstable and gives the fastest response.
 :::
 :::
 :::
 
-## Example 6.1 (e): without the cascade
+## Example 6.1 &nbsp; Solution (e): without the cascade
 
-$\tau_I=0.5$, single loop:
+Single loop with $\tau_I=0.5$; the valve pole at $-1$ is back:
 
 $$
 1+K_c\,\frac{0.5s+1}{0.5s}\,\frac{0.5}{s+1}\,\frac{0.8}{2s+1}=0
@@ -164,16 +194,16 @@ $$
 
 Routh: $\;1.5\,(0.5+0.2K_c)>0.4K_c\;\Rightarrow\;$ [$0<K_c<7.5$]{.key}
 
-::: {.box}
-With the cascade the same master loop is stable for **every** $K_c>0$. The slave loop removed the slow valve pole at $-1$ and replaced it with a fast one at $-10$.
+::: {.boxr}
+**Comparison:** with the cascade the same master loop is stable for **every** $K_c>0$. The slave loop replaced the slow valve pole at $-1$ by a fast one at $-10$.
 :::
 
-## Example 6.1: responses (replaces the Simulink runs)
+## Example 6.1 &nbsp; What the simulation shows
 
 ![](figures/f02_ex61_response.png){width="100%"}
 
 ::: {.small}
-With the same master tuning ($K_c=3,\ \tau_I=0.5$), a fuel-gas pressure upset moves the temperature **15× less** with the cascade (peak 0.175 → 0.012). The set-point response is also much better damped.
+Same master tuning ($K_c=3,\ \tau_I=0.5$). A fuel-gas pressure upset moves the temperature **15× less** with the cascade (peak 0.175 → 0.012), and the set-point response is better damped.
 :::
 
 ## Example 6.1 in code
@@ -211,6 +241,16 @@ load_single  = minreal(GL*Gp/(1 + Gc*Gv*Gp));
 load_cascade = minreal(GL_s*Gp/(1 + Gc*Gv_s*Gp));
 step(load_single, load_cascade, 30), legend('single loop','cascade')
 ```
+:::
+
+## Cascade control: key points
+
+::: {.box}
+1. **When:** a disturbance enters at the manipulated variable (supply pressure, coolant temperature) and a **secondary measurement** sees it early.
+2. **Structure:** the master output is the **set point** of the slave loop.
+3. **Requirement:** the slave loop must be **much faster** than the master loop (rule of thumb 3–5× or more).
+4. **Tuning order:** slave first (master in manual, high gain, P-only is usually enough), then the master with integral action.
+5. **Payoff (Ex 6.1):** faster actuator, upset rejected inside the slave loop (15× smaller peak), and a wider stable range of master gains.
 :::
 
 # 6.2 Feedforward Control
