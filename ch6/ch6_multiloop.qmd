@@ -303,25 +303,66 @@ $$
 If the measurement is fast and $\tau_v^*$ is small (a cascade slave loop), the static gain alone may be enough — **but check** (Ex 6.7).
 :::
 
-## [Example 6.7]{.ex} &nbsp; Static or dynamic feedforward?
+## [Example 6.7]{.ex} &nbsp; Problem
+
+The cascade plant of Ex 6.1 (slave loop closed, $K_{c2}=18$), now with a **measured load at the process output**:
+
+$$
+G_v^*=\frac{9}{s+10}=\frac{0.9}{0.1s+1},\qquad G_p=\frac{0.8}{2s+1},\qquad G_L=\frac{1.2}{5s+1},\qquad G_{mL}=1
+$$
+
+Master PI: $K_c=3,\ \tau_I=0.5$.
+
+::: {.box}
+a. Find the ideal feedforward controller $G_{FF}$. Is it realizable?
+b. Propose a practical **static** and a practical **lead-lag** $G_{FF}$.
+c. Compare the responses to a unit load step: feedback only, feedback + static FF, feedback + lead-lag FF. Which is best, and why?
+:::
+
+## Example 6.7 &nbsp; Solution (a)–(b)
+
+**(a)** $\;G_v^*G_p=\dfrac{0.72}{(0.1s+1)(2s+1)}$, so
+
+$$
+G_{FF}^{\text{ideal}}=-\frac{G_L}{G_{mL}G_v^*G_p}=-\frac{1.2}{0.72}\,\frac{(0.1s+1)(2s+1)}{5s+1}=-1.67\,\frac{(0.1s+1)(2s+1)}{5s+1}
+$$
+
+Numerator of order 2 over a denominator of order 1: [not realizable]{.key} (improper).
+
+**(b)** Drop the fast factor $(0.1s+1)$, which is the slave loop and nearly instantaneous:
+
+::: {.columns}
+::: {.column width="50%"}
+::: {.box}
+**Static:** $\;G_{FF}=K_{FF}=-1.67$
+:::
+:::
+::: {.column width="50%"}
+::: {.box}
+**Lead-lag:** $\;G_{FF}=-1.67\,\dfrac{2s+1}{5s+1}$
+:::
+:::
+:::
+
+::: {.small}
+Both remove the load completely at steady state; they differ only in **timing**.
+:::
+
+## Example 6.7 &nbsp; Solution (c)
 
 ::: {.columns}
 ::: {.column width="62%"}
 ![](figures/f03_ex67_ff.png){width="100%"}
 :::
 ::: {.column width="38%" .small}
-Cascade plant of Ex 6.1 with a load at the output: $G_L=\dfrac{1.2}{5s+1}$, $\ G_{mL}=1$, PI $K_c=3,\ \tau_I=0.5$
-
-$$
-G_{FF}^{\text{ideal}}=-1.67\,\frac{(0.1s+1)(2s+1)}{5s+1}
-$$
-improper → drop the fast $(0.1s+1)$:
-$$
-G_{FF}=-1.67\,\frac{2s+1}{5s+1}
-$$
+| | IAE |
+|:--|--:|
+| feedback only | 0.274 |
+| + static FF | 0.299 |
+| + lead-lag FF | **0.024** |
 
 ::: {.boxr}
-The **static** $G_{FF}$ acts too early (the load is slower than the process) and makes things **worse** than feedback alone. The **lead-lag** cuts IAE **11×**.
+**Answer:** the **lead-lag**. The static $G_{FF}$ acts at once, but the load arrives slowly ($\tau_L=5$ vs. $\tau_p=2$), so it overcorrects and is **worse** than feedback alone. Matching the dynamics cuts the IAE **11×**.
 :::
 :::
 :::
@@ -373,6 +414,16 @@ Inlet temperature and flow of the process stream (the main loads) feed the **FFC
 Sufficient air means efficient combustion and lower emissions of CO and unburnt hydrocarbons.
 :::
 
+## Feedforward and ratio control: key points
+
+::: {.box}
+1. **Feedforward** acts on a **measured disturbance** before the controlled variable moves; it needs a model of $G_L$ and $G_p$.
+2. **Ideal** $G_{FF}=-G_L/(G_{mL}G_v^*G_p)$. In practice: **gain × lead-lag**, dropping improper terms and any $e^{+\theta s}$.
+3. A **static** $G_{FF}$ is enough only when the load and process dynamics are similar. Check the timing (Ex 6.7).
+4. Always combine with **feedback**: $G_{FF}$ does not change the characteristic equation, and feedback removes the model error.
+5. **Ratio control** is a simple static feedforward that keeps two flows in proportion.
+:::
+
 # 6.5 The Smith Predictor
 
 ## Dead time in the loop
@@ -408,20 +459,52 @@ The characteristic equation $1+G_cG=0$ has **no dead time**. Tune $G_c$ as if th
 :::
 :::
 
-## [Example 6.8]{.ex} &nbsp; Smith predictor on the Ex 4.4 plant
+## [Example 6.8]{.ex} &nbsp; Problem
+
+Plant of Ex 4.4 with a dead time of 2:
+
+$$
+G(s)e^{-\theta s}=\frac{0.8\,e^{-2s}}{5s+1}
+$$
+
+::: {.box}
+a. Use a PI controller with $\tau_I=5$. Choose $K_c$ so that, **without the delay**, the closed loop is first order with $\tau_{cl}=1.25$.
+b. Is this PI controller stable on the real plant **without** a dead-time compensator?
+c. Add a Smith predictor. What does the set-point response look like?
+d. What happens if the true dead time is 2.6 or 3.0 while the model still uses 2?
+:::
+
+## Example 6.8 &nbsp; Solution (a)–(b)
+
+**(a)** $\tau_I=5$ cancels the process lag:
+$\;G_cG=K_c\dfrac{5s+1}{5s}\,\dfrac{0.8}{5s+1}=\dfrac{0.16K_c}{s}$
+
+$\;\dfrac{Y}{R}=\dfrac{1}{s/(0.16K_c)+1}\;\Rightarrow\;\tau_{cl}=\dfrac{1}{0.16K_c}=1.25\;\Rightarrow\;$ [$K_c=5$]{.key}
+
+**(b)** With the delay, $L(j\omega)=\dfrac{0.16K_c}{j\omega}e^{-2j\omega}$:
+
+$$
+\phi=-\frac{\pi}{2}-2\omega=-\pi\;\Rightarrow\;\omega_c=\frac{\pi}{4}=0.785
+$$
+$$
+|L(j\omega_c)|=\frac{0.16K_c}{\omega_c}=1\;\Rightarrow\;K_{cu}=\frac{\omega_c}{0.16}=4.91
+$$
+
+::: {.boxr}
+**Answer:** $K_c=5>K_{cu}=4.91$, so the loop is [unstable]{.key} without compensation. A stable PI needs a much lower gain (ZN: $K_c=2.58,\ \tau_I=5.85$).
+:::
+
+## Example 6.8 &nbsp; Solution (c)–(d)
 
 ![](figures/f04_ex68_smith.png){width="96%"}
 
 ::: {.columns .small}
-::: {.column width="55%"}
-$G=\dfrac{0.8e^{-2s}}{5s+1}$, $\ K_{cu}=5.73$ (Ch 4–5). PI with $\tau_I=5$ cancels the lag, and $K_c=5$ gives a first-order loop with $\tau_{cl}=5/(0.8K_c)=1.25$.
-
-- without the predictor, $K_c=5$ is **unstable**
-- with it: no overshoot, $Y(t)$ is the ideal response delayed by 2
+::: {.column width="52%"}
+**(c)** With the predictor the characteristic equation is $1+G_cG=0$ (no delay): the response is the ideal first-order one with $\tau_{cl}=1.25$, **delayed by 2**, with no overshoot.
 :::
-::: {.column width="45%"}
+::: {.column width="48%"}
 ::: {.boxr}
-**Caveats:** it needs an accurate model; a 50 % dead-time error brings back overshoot. For **load** disturbances the delay is not removed; the predictor only speeds up the correction.
+**(d)** An underestimated dead time brings back overshoot and oscillation (30–50 % error). The Smith predictor is only as good as its model, especially $\theta$.
 :::
 :::
 :::
@@ -463,6 +546,16 @@ T_smith = feedback(C_smith*Gd, 1);   % = Gc*G0/(1+Gc*G0) * exp(-2s)
 T_plain = feedback(Gc*Gd, 1);        % unstable
 step(T_smith, 40)
 ```
+:::
+
+## Smith predictor: key points
+
+::: {.box}
+1. Dead time adds phase lag $-\omega\theta$ and forces a **small** controller gain.
+2. The Smith predictor feeds back a **model prediction** of the undelayed output: $\;\dfrac{Y}{R}=\dfrac{G_cG}{1+G_cG}\,e^{-\theta s}$.
+3. Tune $G_c$ for $G(s)$ **as if there were no delay**; the response is only shifted by $\theta$.
+4. It needs an **accurate model**, especially of $\theta$ (Ex 6.8 d).
+5. For **load** disturbances the delay is still there; the predictor only speeds up the correction.
 :::
 
 # 6.6 Multiple-Input Multiple-Output Control
@@ -507,21 +600,12 @@ $$
 x\approx x_s+\underbrace{\left[\frac{m_2}{(m_1+m_2)^2}\right]_s}_{K_{11}}(m_1-m_{1,s})\;\underbrace{-\left[\frac{m_1}{(m_1+m_2)^2}\right]_s}_{K_{12}}(m_2-m_{2,s})
 $$
 
-::: {.columns}
-::: {.column width="50%"}
 $$
-\begin{bmatrix}X\\F\end{bmatrix}=\underbrace{\begin{bmatrix}K_{11}&K_{12}\\K_{21}&K_{22}\end{bmatrix}}_{\mathbf K}\begin{bmatrix}M_1\\M_2\end{bmatrix},\quad K_{21}=K_{22}=1
+\begin{bmatrix}X\\F\end{bmatrix}=\underbrace{\begin{bmatrix}K_{11}&K_{12}\\K_{21}&K_{22}\end{bmatrix}}_{\mathbf K}\begin{bmatrix}M_1\\M_2\end{bmatrix},\qquad K_{11}=\frac{m_2}{F^2},\quad K_{12}=-\frac{m_1}{F^2},\quad K_{21}=K_{22}=1
 $$
-:::
-::: {.column width="50%"}
-::: {.box .small}
-[Example 6.3]{.ex} &nbsp; $m_1=0.1,\ m_2=10$ g/s:
-$$
-\mathbf K=\begin{bmatrix}9.8\times10^{-2} & -9.8\times10^{-4}\\ 1 & 1\end{bmatrix}
-$$
-$|K_{11}|\gg|K_{12}|$: $m_2$ barely affects $x$, a nearly **one-way** interaction.
-:::
-:::
+
+::: {.small .navy}
+The **steady-state gain matrix** $\mathbf K$ is all that the RGA needs. Its entries depend on the operating point $(m_1,m_2)$.
 :::
 
 ## Relative gain array (RGA)
@@ -551,28 +635,6 @@ $$
 :::
 :::
 
-## [Example 6.4]{.ex} &nbsp; RGA of the blending process
-
-$$
-\left.\frac{\partial x}{\partial m_1}\right|_{m_2}=\frac{m_2}{(m_1+m_2)^2},\qquad
-\left.\frac{\partial x}{\partial m_1}\right|_{F}=\frac{1}{F}=\frac{1}{m_1+m_2}
-\;\Rightarrow\;
-\lambda_{x,m_1}=\frac{m_2}{m_1+m_2}=1-x
-$$
-
-::: {.columns}
-::: {.column width="40%"}
-$$
-\boldsymbol\Lambda=\begin{bmatrix}\lambda_{x,m_1}&\lambda_{x,m_2}\\\lambda_{F,m_1}&\lambda_{F,m_2}\end{bmatrix}=\begin{bmatrix}1-x&x\\x&1-x\end{bmatrix}
-$$
-
-Same result from the gains: $\kappa=K_{12}K_{21}/(K_{11}K_{22})=-m_1/m_2$
-:::
-::: {.column width="60%"}
-![](figures/f05_rga_blend.png){width="100%"}
-:::
-:::
-
 ## Reading the RGA: pairing rules
 
 | $\lambda_{ij}$ | $\kappa$ (2×2) | meaning | pair $m_j$–$c_i$? |
@@ -588,7 +650,52 @@ Same result from the gains: $\kappa=K_{12}K_{21}/(K_{11}K_{22})=-m_1/m_2$
 Rule: pair on relative gains that are **positive and closest to 1**. The **sign of $\kappa$** decides the case, not the signs of the gains (Ex 6.6: mixed signs, $\lambda=1.91$).
 :::
 
-## [Example 6.5]{.ex} &nbsp; Pairing depends on the operating point
+## [Examples 6.3–6.5]{.ex} &nbsp; Problem: blending process
+
+Stream $m_1$ is pure A, $m_2$ is solvent. Outputs: composition $x=\dfrac{m_1}{m_1+m_2}$ and total flow $F=m_1+m_2$.
+
+::: {.box}
+**6.3** At $m_1=0.1,\ m_2=10$ g/s, compute the gain matrix $\mathbf K$. Which input affects $x$ more?
+
+**6.4** Derive the RGA as a function of $x$, (i) from the definition of $\lambda$ and (ii) from the gains.
+
+**6.5** Choose the pairing at (a) $m_1=0.1,\ m_2=10$ g/s and (b) $m_1=9,\ m_2=1$ g/s.
+:::
+
+## Examples 6.3–6.4 &nbsp; Solution
+
+::: {.columns}
+::: {.column width="44%"}
+**6.3** $\;F=10.1$:
+$$
+\mathbf K=\begin{bmatrix}9.8\times10^{-2} & -9.8\times10^{-4}\\ 1 & 1\end{bmatrix}
+$$
+
+::: {.small}
+$|K_{11}|\gg|K_{12}|$: $m_2$ barely affects $x$, a nearly **one-way** interaction.
+:::
+
+**6.4 (i)** Other loop open vs. closed ($F$ held):
+$$
+\left.\frac{\partial x}{\partial m_1}\right|_{m_2}=\frac{m_2}{F^2},\quad
+\left.\frac{\partial x}{\partial m_1}\right|_{F}=\frac{1}{F}
+$$
+$\Rightarrow\;$ [$\lambda_{x,m_1}=\dfrac{m_2}{F}=1-x$]{.key}
+:::
+::: {.column width="56%"}
+![](figures/f05_rga_blend.png){width="100%"}
+
+$$
+\boldsymbol\Lambda=\begin{bmatrix}1-x&x\\x&1-x\end{bmatrix}
+$$
+
+::: {.small}
+**(ii)** $\kappa=\dfrac{K_{12}K_{21}}{K_{11}K_{22}}=-\dfrac{m_1}{m_2}$, so $\lambda_{11}=\dfrac{1}{1-\kappa}=\dfrac{m_2}{m_1+m_2}$: the same result.
+:::
+:::
+:::
+
+## Example 6.5 &nbsp; Solution: pairing depends on the operating point
 
 ::: {.columns}
 ::: {.column width="45%"}
@@ -612,8 +719,8 @@ pair $x$–$m_2$, $F$–$m_1$
 ![](figures/f08_rga_widget.png){width="100%"}
 :::
 
-::: {.small}
-Control the composition with the **smaller** stream: it changes $x$ more and $F$ less.
+::: {.boxr .small}
+**Answer:** control the composition with the **smaller** stream; it changes $x$ more and $F$ less.
 :::
 :::
 :::
@@ -681,7 +788,7 @@ $$
 Implement them like feedforward controllers: lead-lag plus gain, dropping any $e^{+\theta s}$ term that would need the future.
 :::
 
-## [Example 6.6]{.ex} &nbsp; Distillation column
+## [Example 6.6]{.ex} &nbsp; Problem: distillation column
 
 $$
 \begin{bmatrix}X_D\\X_B\end{bmatrix}=
@@ -689,6 +796,15 @@ $$
 \begin{bmatrix}L\\V\end{bmatrix}
 \qquad L:\text{ reflux},\ V:\text{ boil-up}
 $$
+
+::: {.box}
+a. Compute the RGA. Which pairing do you choose?
+b. Design the decouplers $D_{12}$ and $D_{21}$. Are they realizable?
+c. Tune the two PI controllers with the ITAE set-point correlations, applied to the diagonal elements.
+d. Simulate a step in the $x_D$ set point with no, static and dynamic decoupling. Does decoupling help?
+:::
+
+## Example 6.6 &nbsp; Solution (a)–(b)
 
 ::: {.columns}
 ::: {.column width="45%"}
@@ -699,10 +815,10 @@ $$
 \boldsymbol\Lambda=\begin{bmatrix}1.91&-0.91\\-0.91&1.91\end{bmatrix}
 $$
 
-Pair [$x_D$–$L$, $x_B$–$V$]{.key}: $\lambda=1.91$ is not 1 but it is positive, and the reflux enters next to the distillate.
+**(a)** Pair [$x_D$–$L$, $x_B$–$V$]{.key}: $\lambda=1.91$ is not 1 but it is positive, and the reflux enters next to the distillate.
 :::
 ::: {.column width="55%" .small}
-**Decouplers**
+**(b) Decouplers**
 $$
 D_{12}=-\frac{G_{12}}{G_{11}}=0.714\,\frac{12s+1}{15s+1}\,e^{+2s}\approx0.71
 $$
@@ -713,7 +829,7 @@ $D_{12}$ would need a prediction ($e^{+2s}$) → drop it; $D_{21}$ is realizable
 :::
 :::
 
-## Example 6.6: PI tuning (ITAE)
+## Example 6.6 &nbsp; Solution (c): PI tuning (ITAE)
 
 ITAE set-point correlations for FOPDT loops, applied to the diagonal elements:
 $\;K_c=\dfrac{0.586}{K}\left(\dfrac{\theta}{\tau}\right)^{-0.916},\quad \tau_I=\dfrac{\tau}{1.03-0.165\,\theta/\tau}$
@@ -741,7 +857,7 @@ $$
 $K_{c2}<0$ because $K_{22}<0$: more boil-up lowers $x_B$.
 :::
 
-## Example 6.6: does decoupling help? (replaces the Simulink runs)
+## Example 6.6 &nbsp; Solution (d): does decoupling help?
 
 ![](figures/f06_ex66_decoupling.png){width="92%"}
 
@@ -753,7 +869,7 @@ $K_{c2}<0$ because $K_{22}<0$: more boil-up lowers $x_B$.
 :::
 ::: {.column width="42%"}
 ::: {.boxr}
-A decoupler that ignores the **timing** can trade one interaction for another. Keep realizable delays and lags.
+**Answer:** only the **dynamic** decoupler helps. One that ignores the timing trades one interaction for another; keep realizable delays and lags.
 :::
 :::
 :::
@@ -794,6 +910,16 @@ for D = {eye(2), D_static, D_dynamic}
     step(T(:,1), 80), hold on                              % step in r1 (x_D)
 end
 ```
+:::
+
+## MIMO control: key points
+
+::: {.box}
+1. In a MIMO process every input moves several outputs; tuning one loop changes the stability of the others.
+2. The **RGA** $\boldsymbol\Lambda=\mathbf K\circ(\mathbf K^{-1})^T$ needs only the steady-state gains; rows and columns sum to 1.
+3. Pair on $\lambda_{ij}$ **positive and closest to 1**; never on $\lambda<0$; $\lambda\gg1$ means strong interaction.
+4. The RGA, and so the best pairing, can **change with the operating point** (Ex 6.5).
+5. **Decouplers** $D_{12}=-G_{12}/G_{11}$, $D_{21}=-G_{21}/G_{22}$ must keep the realizable dynamics; a static decoupler can make things worse (Ex 6.6).
 :::
 
 # 6.8 Selective Control, Split Range and MPC

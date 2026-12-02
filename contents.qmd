@@ -314,7 +314,9 @@ subtitle: "Every slide of every chapter — use the search box (top right) to fi
 
 - [Act on the disturbance, not on the error](ch6/ch6_multiloop.html#/3/1)
 - [The feedforward controller](ch6/ch6_multiloop.html#/3/2)
-- [Example 6.7 Static or dynamic feedforward?](ch6/ch6_multiloop.html#/3/3)
+- [Example 6.7 Problem](ch6/ch6_multiloop.html#/3/3)
+- [Example 6.7 Solution (a)–(b)](ch6/ch6_multiloop.html#/3/4)
+- [Example 6.7 Solution (c)](ch6/ch6_multiloop.html#/3/5)
 
 **[6.3 Feedforward–Feedback Control](ch6/ch6_multiloop.html#/4)**
 
@@ -324,13 +326,17 @@ subtitle: "Every slide of every chapter — use the search box (top right) to fi
 **[6.4 Ratio Control](ch6/ch6_multiloop.html#/5)**
 
 - [Keeping air in proportion to fuel](ch6/ch6_multiloop.html#/5/1)
+- [Feedforward and ratio control: key points](ch6/ch6_multiloop.html#/5/2)
 
 **[6.5 The Smith Predictor](ch6/ch6_multiloop.html#/6)**
 
 - [Dead time in the loop](ch6/ch6_multiloop.html#/6/1)
 - [The Smith predictor](ch6/ch6_multiloop.html#/6/2)
-- [Example 6.8 Smith predictor on the Ex 4.4 plant](ch6/ch6_multiloop.html#/6/3)
-- [Smith predictor in code](ch6/ch6_multiloop.html#/6/4)
+- [Example 6.8 Problem](ch6/ch6_multiloop.html#/6/3)
+- [Example 6.8 Solution (a)–(b)](ch6/ch6_multiloop.html#/6/4)
+- [Example 6.8 Solution (c)–(d)](ch6/ch6_multiloop.html#/6/5)
+- [Smith predictor in code](ch6/ch6_multiloop.html#/6/6)
+- [Smith predictor: key points](ch6/ch6_multiloop.html#/6/7)
 
 **[6.6 Multiple-Input Multiple-Output Control](ch6/ch6_multiloop.html#/7)**
 
@@ -338,18 +344,21 @@ subtitle: "Every slide of every chapter — use the search box (top right) to fi
 - [MIMO closed loop](ch6/ch6_multiloop.html#/7/2)
 - [Process gain matrix](ch6/ch6_multiloop.html#/7/3)
 - [Relative gain array (RGA)](ch6/ch6_multiloop.html#/7/4)
-- [Example 6.4 RGA of the blending process](ch6/ch6_multiloop.html#/7/5)
-- [Reading the RGA: pairing rules](ch6/ch6_multiloop.html#/7/6)
-- [Example 6.5 Pairing depends on the operating point](ch6/ch6_multiloop.html#/7/7)
-- [RGA in code](ch6/ch6_multiloop.html#/7/8)
+- [Reading the RGA: pairing rules](ch6/ch6_multiloop.html#/7/5)
+- [Examples 6.3–6.5 Problem: blending process](ch6/ch6_multiloop.html#/7/6)
+- [Examples 6.3–6.4 Solution](ch6/ch6_multiloop.html#/7/7)
+- [Example 6.5 Solution: pairing depends on the operating point](ch6/ch6_multiloop.html#/7/8)
+- [RGA in code](ch6/ch6_multiloop.html#/7/9)
 
 **[6.7 Decoupling of Interacting Systems](ch6/ch6_multiloop.html#/8)**
 
 - [Feedforward-like decouplers](ch6/ch6_multiloop.html#/8/1)
-- [Example 6.6 Distillation column](ch6/ch6_multiloop.html#/8/2)
-- [Example 6.6: PI tuning (ITAE)](ch6/ch6_multiloop.html#/8/3)
-- [Example 6.6: does decoupling help? (replaces the Simulink runs)](ch6/ch6_multiloop.html#/8/4)
-- [Decoupling in code](ch6/ch6_multiloop.html#/8/5)
+- [Example 6.6 Problem: distillation column](ch6/ch6_multiloop.html#/8/2)
+- [Example 6.6 Solution (a)–(b)](ch6/ch6_multiloop.html#/8/3)
+- [Example 6.6 Solution (c): PI tuning (ITAE)](ch6/ch6_multiloop.html#/8/4)
+- [Example 6.6 Solution (d): does decoupling help?](ch6/ch6_multiloop.html#/8/5)
+- [Decoupling in code](ch6/ch6_multiloop.html#/8/6)
+- [MIMO control: key points](ch6/ch6_multiloop.html#/8/7)
 
 **[6.8 Selective Control, Split Range and MPC](ch6/ch6_multiloop.html#/9)**
 
